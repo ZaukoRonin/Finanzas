@@ -3,7 +3,7 @@
    Permiso usado: drive.file (la app solo ve los archivos que ella misma crea; no ve el resto de tu Drive).
    Mismo contrato que el backend de Apps Script (bootstrap, sync, uploadFile, …), así app.js no cambia. */
 var GD = (function () {
-  var APP_NAME = (window.NIRAI_CONFIG || {}).PERSONAL ? (NIRAI_CONFIG.BRAND || 'Mis finanzas') : 'Mis finanzas', DRIVE = 'https://www.googleapis.com/drive/v3/files', UPLOAD = 'https://www.googleapis.com/upload/drive/v3/files', SHEETS = 'https://sheets.googleapis.com/v4/spreadsheets';
+  var APP_NAME = (window.APP_CONFIG || {}).PERSONAL ? (APP_CONFIG.BRAND || 'Mis finanzas') : 'Mis finanzas', DRIVE = 'https://www.googleapis.com/drive/v3/files', UPLOAD = 'https://www.googleapis.com/upload/drive/v3/files', SHEETS = 'https://sheets.googleapis.com/v4/spreadsheets';
   var FOLDER = 'application/vnd.google-apps.folder', SHEET = 'application/vnd.google-apps.spreadsheet';
   var SUBFOLDERS = ['Base de datos', 'Resúmenes de tarjetas', 'Comprobantes', 'Ingresos', 'Gastos', 'Reportes mensuales'];
   var KIND_FOLDER = { resumen: 'Resúmenes de tarjetas', comprobante: 'Comprobantes', ingreso: 'Ingresos', gasto: 'Gastos', reporte: 'Reportes mensuales' };
@@ -25,7 +25,7 @@ var GD = (function () {
   function q(s) { return "'" + String(s).replace(/\\/g, '\\\\').replace(/'/g, "\\'") + "'"; }
   function rng(sheet, a1) { return "'" + sheet.replace(/'/g, "''") + "'" + (a1 ? '!' + a1 : ''); }
   function col(n) { var s = ''; n++; while (n > 0) { var m = (n - 1) % 26; s = String.fromCharCode(65 + m) + s; n = Math.floor((n - 1) / 26); } return s; }
-  function stKey() { return 'nirai_gd_' + email; }
+  function stKey() { return 'mf_gd_' + email; }
 
   function req(url, opt) {
     opt = opt || {};
@@ -309,7 +309,7 @@ var GD = (function () {
         aiKey = priv.geminiKey || '';
         out.ai = !!aiKey;
         out.links = { carpeta: folderUrl(st.root), baseDeDatos: sheetUrl(st.db), totales: sheetUrl(st.totals), entrada: '' };
-        out.backend = { version: 'directo', owner: email, link: (window.NIRAI_CONFIG && NIRAI_CONFIG.TRIAL_URL || location.origin + location.pathname) + '?conectar=google' };
+        out.backend = { version: 'directo', owner: email, link: (window.APP_CONFIG && APP_CONFIG.TRIAL_URL || location.origin + location.pathname) + '?conectar=google' };
         out.serverTime = nowIso();
         if (priv.ultimaCopia !== today()) setTimeout(function () { serial(backup).catch(function (e) { console.warn('copia', e); }); }, 4000);
         return out;

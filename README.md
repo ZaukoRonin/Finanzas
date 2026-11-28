@@ -1,8 +1,9 @@
 # Mis finanzas
 
-App personal de finanzas: gastos, ingresos, tarjetas, Mercado Pago, gastos fijos y reportes mensual, trimestral, semestral y anual.
+Tu asistente de finanzas personales: gastos, ingresos, tarjetas, Mercado Pago, gastos fijos y reportes mensual, trimestral, semestral y anual.
 
-- **App:** https://zaukoronin.github.io/Finanzas/
-- **Versión anterior:** https://zaukoronin.github.io/Finanzas/v1/
+- **Probalo gratis:** https://zaukoronin.github.io/Finanzas/
+- **Planes y precios:** https://zaukoronin.github.io/Finanzas/planes.html
+- **Soporte por WhatsApp:** 11 6857-2180
 
-Los datos quedan en el navegador o, si la conectás, en tu propio Google Drive.
+Tus datos quedan en tu navegador o, con la versión completa, en tu propio Google Drive.

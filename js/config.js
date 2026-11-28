@@ -1,8 +1,13 @@
-/* Configuración de la versión personal (todo esto es público; no va ninguna clave secreta acá). */
-window.NIRAI_CONFIG = {
-  PERSONAL: true,                     // sin marca, sin prueba gratis ni ventas; el modo directo no pide código
-  BRAND: "Mis finanzas",
+/* Configuración pública de Mis finanzas. Nada de esto es secreto. */
+window.APP_CONFIG = {
   BACKEND_URL: '',
-  GOOGLE_CLIENT_ID: "288188064237-aatf9mti4ioim04pup4m4ok9abdp16ub.apps.googleusercontent.com",
-  TRIAL_URL: "https://zaukoronin.github.io/Finanzas/"
+  GOOGLE_CLIENT_ID: "",
+  CONTACT_EMAIL: "mauromaejo@gmail.com",
+  SUPPORT_PHONE: "11 6857-2180",
+  SUPPORT_WHATSAPP: "5491168572180",
+  BRAND: "Mis finanzas",
+  TRIAL_URL: "https://zaukoronin.github.io/Finanzas/",
+  // Clave PÚBLICA para verificar los códigos de activación (la privada la tiene solo el dueño; nunca va acá)
+  LICENSE_KEY: { kty: 'EC', crv: 'P-256', x: "HzrXka3Sd-0FuDD_qi6s4r6_gsFyFrX9ZRNHUaFvpZI", y: "9p-I0RICArpQQItaqwvrDrZsNO9r_D3qh1TFjNBggA4" },
+  PRICES: { unico: 20000 }
 };

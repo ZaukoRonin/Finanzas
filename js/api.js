@@ -1,22 +1,22 @@
 /* Mis finanzas — conexión con el backend (Apps Script), inicio de sesión con Google y sincronización.
    Funciona "local primero": cada cambio se guarda en el dispositivo y se envía a Drive apenas hay conexión. */
-var LS_DATA = 'nirai_fin_v2', LS_QUEUE = 'nirai_queue_v2', LS_TOK = 'nirai_tok', LS_CONN = 'nirai_conn', LS_DEV = 'nirai_dev';
+var LS_DATA = 'mf_fin_v2', LS_QUEUE = 'mf_queue_v2', LS_TOK = 'mf_tok', LS_CONN = 'mf_conn', LS_DEV = 'mf_dev';
 var SYNC = { queue: [], status: 'local', lastSync: null, ai: false, links: {}, user: null, error: '' };
 var _flushTimer = null, _retry = 0, _flushing = false, _tokWaiters = [], _gisReady = false;
 
 function lsGet(k, def) { try { var v = localStorage.getItem(k); return v == null ? def : JSON.parse(v); } catch (e) { return def; } }
 function lsSet(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } }
 function conn() {
-  var c = lsGet(LS_CONN, {}) || {}, d = window.NIRAI_CONFIG || {};
+  var c = lsGet(LS_CONN, {}) || {}, d = window.APP_CONFIG || {};
   return { url: c.mode === 'directo' ? '' : (c.url || d.BACKEND_URL || '').trim(), clientId: (c.clientId || d.GOOGLE_CLIENT_ID || '').trim(), mode: c.mode || '' };
 }
 /** Modo directo: la app usa Google Drive y Sheets desde el navegador (sin instalar nada). Requiere código de activación. */
-/* Versión personal (sin marca ni ventas): NIRAI_CONFIG.PERSONAL = true → el modo directo no pide código de activación. */
-function isPersonal() { return !!(window.NIRAI_CONFIG || {}).PERSONAL; }
+/* Versión personal (sin marca ni ventas): APP_CONFIG.PERSONAL = true → el modo directo no pide código de activación. */
+function isPersonal() { return !!(window.APP_CONFIG || {}).PERSONAL; }
 function isDirect() { var c = conn(); return c.mode === 'directo' && !!c.clientId && (isPersonal() || !!(lsGet(LS_LIC) || {}).token); }
 
-/* ---------- Código de activación: firmado por Nirai Tech IA y atado al Gmail del cliente ---------- */
-var LS_LIC = 'nirai_lic', _licCheck = null;
+/* ---------- Código de activación: firmado por Mis finanzas y atado al Gmail del cliente ---------- */
+var LS_LIC = 'mf_lic', _licCheck = null;
 function normEmail(e) {
   e = String(e || '').trim().toLowerCase(); var i = e.lastIndexOf('@'); if (i < 0) return e;
   var u = e.slice(0, i), d = e.slice(i + 1);
@@ -27,7 +27,7 @@ function b64uBytes(s) { s = String(s).replace(/-/g, '+').replace(/_/g, '/'); whi
 /** Devuelve { email, fecha } si el código es auténtico; si no, null. */
 function verifyLicense(token) {
   try {
-    var k = (window.NIRAI_CONFIG || {}).LICENSE_KEY, parts = String(token || '').split('.');
+    var k = (window.APP_CONFIG || {}).LICENSE_KEY, parts = String(token || '').split('.');
     if (!k || parts.length !== 2 || !window.crypto || !crypto.subtle) return Promise.resolve(null);
     var data = b64uBytes(parts[0]), sig = b64uBytes(parts[1]), txt = new TextDecoder().decode(data).split('|');
     if (txt[0] !== 'v1' || !/@/.test(txt[1] || '')) return Promise.resolve(null);
@@ -44,7 +44,7 @@ function licenseReady() {
   return (_licCheck = verifyLicense(l.token).then(function (info) {
     if (!info) {
       localStorage.removeItem(LS_LIC); localStorage.removeItem(LS_CONN); localStorage.removeItem(LS_TOK);
-      SYNC.status = 'local'; SYNC.error = ''; if (typeof toast === 'function') toast('El código de activación no es válido. Pedí uno nuevo por WhatsApp al 11 7237-3270.', true);
+      SYNC.status = 'local'; SYNC.error = ''; if (typeof toast === 'function') toast('El código de activación no es válido. Pedí uno nuevo por WhatsApp al 11 6857-2180.', true);
       UI.refresh(); return null;
     }
     if (!l.email || l.email !== info.email) lsSet(LS_LIC, { token: l.token, email: info.email, fecha: info.fecha });
@@ -99,7 +99,7 @@ function scheduleSave() { clearTimeout(_saveTimer); _saveTimer = setTimeout(func
 function scheduleFlush(ms) { clearTimeout(_flushTimer); _flushTimer = setTimeout(flush, ms || 600); }
 
 /* ---------- Sesión de Google (Google Identity Services) ---------- */
-function getTok() { if (window.NIRAI_TEST_TOKEN) return { t: window.NIRAI_TEST_TOKEN, exp: Date.now() / 1000 + 3600, email: 'test' }; return lsGet(LS_TOK); }
+function getTok() { if (window.APP_TEST_TOKEN) return { t: window.APP_TEST_TOKEN, exp: Date.now() / 1000 + 3600, email: 'test' }; return lsGet(LS_TOK); }
 function tokenValid() { var t = getTok(); return !!(t && t.t && t.exp * 1000 - 120000 > Date.now()); }
 function decodeJwt(t) { var p = t.split('.')[1].replace(/-/g, '+').replace(/_/g, '/'); return JSON.parse(decodeURIComponent(atob(p).split('').map(function (c) { return '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2); }).join(''))); }
 function onCredential(resp) {
@@ -113,7 +113,7 @@ function onCredential(resp) {
 }
 function initGis() {
   var c = conn(), pre = isPersonal() && !isConfigured() && !!c.clientId;   // versión personal sin conectar: Google listo para el botón «Conectar»
-  if ((!isConfigured() && !pre) || window.NIRAI_TEST_TOKEN) return;   // en la prueba gratis no hace falta Google
+  if ((!isConfigured() && !pre) || window.APP_TEST_TOKEN) return;   // en la prueba gratis no hace falta Google
   var direct = isDirect() || pre, setup = direct ? setupDirect : setupGis;
   if (window.google && google.accounts && (direct ? google.accounts.oauth2 : google.accounts.id)) return setup();
   if (document.getElementById('gis-script')) return;
@@ -179,7 +179,7 @@ function logout() { try { google.accounts.id.disableAutoSelect(); } catch (e) { 
 /* Transporte: POST por defecto. Si el backend no acepta POST (pasa con scripts dentro de una planilla),
    se usa GET: el pedido viaja en la URL (?q=) o en partes de 6.000 caracteres (?c=&i=&n=&d=). */
 var CHUNK = 6000;
-function transportKey() { return 'nirai_transport_' + conn().url; }
+function transportKey() { return 'mf_transport_' + conn().url; }
 function usingGet() { return lsGet(transportKey()) === 'get'; }
 function encodeQ(obj) { return btoa(unescape(encodeURIComponent(JSON.stringify(obj)))).replace(/\+/g, '-').replace(/\//g, '_'); }
 function readJson(r) { if (!r.ok) throw new Error('Tu backend respondió ' + r.status); return r.json(); }
@@ -204,7 +204,7 @@ function api(action, payload) {
     var t = getTok() || {}; if (lic.email && t.email && t.email !== 'test' && normEmail(t.email) !== normEmail(lic.email)) { localStorage.removeItem(LS_TOK); throw new Error('AUTH: tu código de activación es para ' + lic.email + '.'); }
     return getToken();
   }).then(function (tok) { return GD.call(action, payload, tok, (getTok() || {}).email || '', deviceId()); }).catch(function (e) {
-    if (/^AUTH/.test(e && e.message || '')) { if (!window.NIRAI_TEST_TOKEN) localStorage.removeItem(LS_TOK); SYNC.status = 'login'; }
+    if (/^AUTH/.test(e && e.message || '')) { if (!window.APP_TEST_TOKEN) localStorage.removeItem(LS_TOK); SYNC.status = 'login'; }
     throw netError(e);
   });
   var c = conn(); if (!c.url) return Promise.reject(new Error('Falta configurar la conexión con Google Drive (Ajustes).'));
