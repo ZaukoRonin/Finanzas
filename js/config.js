@@ -1,7 +1,7 @@
 /* Configuración pública de Mis finanzas. Nada de esto es secreto. */
 window.APP_CONFIG = {
   BACKEND_URL: '',
-  GOOGLE_CLIENT_ID: "",
+  GOOGLE_CLIENT_ID: "883498959825-co1a1a4jgd657fddghfccfscuvih8i7h.apps.googleusercontent.com",
   CONTACT_EMAIL: "mauromaejo@gmail.com",
   SUPPORT_PHONE: "11 6857-2180",
   SUPPORT_WHATSAPP: "5491168572180",
