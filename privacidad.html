@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Política de privacidad — Mis finanzas</title>
+<link rel="icon" href="icon.svg"><link rel="stylesheet" href="css/app.css"><link rel="stylesheet" href="css/doc.css">
+</head><body><main class="doc">
+<header class="top"><a href="./" style="text-decoration:none;font-size:22px">📊</a><b>Mis <span style="color:var(--acc)">finanzas</span></b></header>
+<h1>Política de privacidad</h1>
+<p class="meta">Vigente desde el 25 de noviembre de 2026.</p>
+
+<div class="box"><b>En pocas palabras:</b> tus datos financieros se guardan en <b>tu propia cuenta de Google</b> (Google Drive y Google Sheets) y en el navegador de tus dispositivos. <b>No los guardamos en servidores propios, no los vendemos, no los usamos para publicidad y no accedemos a ellos.</b></div>
+
+<h2>1. Responsable</h2>
+<p>El servicio «Mis finanzas» (la «App») es provisto por <b>Mauro Antonio Maejo Puga</b>, con domicilio en Lomas de Zamora, Provincia de Buenos Aires, República Argentina. Contacto: <a href="mailto:mauromaejo@gmail.com">mauromaejo@gmail.com</a> · WhatsApp <a href="https://wa.me/5491168572180" target="_blank" rel="noopener">11 6857-2180</a>.</p>
+
+<h2>2. Cómo funciona la App</h2>
+<p>La App es una <b>interfaz web</b> publicada en GitHub Pages que se ejecuta en tu navegador. En la versión completa se conecta con tu cuenta de Google de una de estas dos formas:</p>
+<ul>
+<li><b>Conexión directa</b> (la habitual): cuando tocás «Conectar con Google», tu navegador se comunica directamente con Google Drive y Google Sheets usando el permiso <code>drive.file</code>. Ese permiso solo deja a la App ver y modificar <b>los archivos que ella misma crea</b> (la carpeta «Mis finanzas» y su contenido). No tiene acceso al resto de tu Drive.</li>
+<li><b>Backend personal</b> (instalaciones anteriores): una copia del programa instalada en tu cuenta mediante Google Apps Script, que corre con tu identidad y guarda la información en la misma carpeta.</li>
+</ul>
+<p>En los dos casos, tus datos van de tu dispositivo a tu cuenta de Google. Mis finanzas no tiene un servidor central que reciba, almacene o procese tus datos financieros.</p>
+
+<h2>3. Qué datos se tratan, para qué y dónde quedan</h2>
+<h3>3.1 Datos de tu cuenta de Google</h3>
+<p>Cuando iniciás sesión con Google, la App recibe tu <b>dirección de email, tu nombre y tu foto de perfil</b>, junto con un token de identidad temporal. Se usan solamente para identificar tu cuenta y mostrarla en Ajustes. Con la conexión directa, la App recibe además un <b>token de acceso temporal</b> limitado al permiso <code>drive.file</code>. Los tokens quedan guardados en tu navegador hasta que vencen (aproximadamente una hora) o hasta que cerrás sesión. No los guardamos nosotros.</p>
+<h3>3.2 Datos financieros</h3>
+<p>Incluyen los movimientos que cargás o importás: fechas, conceptos, importes, categorías, medios de pago, cuotas, ingresos, préstamos y notas. También los archivos que subís, como resúmenes de tarjeta, resúmenes de Mercado Pago, comprobantes y capturas. Se usan exclusivamente para mostrarte tus finanzas: registros, totales, gráficos, reportes, alertas y respuestas del asistente.</p>
+<p><b>Dónde quedan:</b></p>
+<ul>
+<li>En tu Google Drive: la planilla «Base de datos», la planilla «Totales», los archivos originales y las copias de seguridad.</li>
+<li>En el almacenamiento local de tu navegador (<i>localStorage</i>), como copia para que la App funcione rápido y sin conexión.</li>
+</ul>
+<p>Podés ver, descargar, editar o borrar estos datos cuando quieras desde Google Drive.</p>
+<h3>3.3 Datos que no recolectamos</h3>
+<p>No pedimos números completos de tarjetas, claves bancarias ni contraseñas. No usamos cookies de seguimiento ni herramientas de analítica o publicidad. Te recomendamos no subir documentos con datos que no necesites, como números completos de tarjeta.</p>
+
+<h2>4. Uso de datos de Google (Google API Services)</h2>
+<p>El uso y la transferencia de información recibida de las APIs de Google por parte de la App se ajustan a la <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener">Política de datos de usuario de los servicios de API de Google</a>, incluidos los requisitos de Uso Limitado (<i>Limited Use</i>).</p>
+<p>La conexión directa solicita solo el permiso <code>drive.file</code> (archivos creados por la App), más tu email y perfil básico. Las instalaciones con backend personal solicitan además acceso a Drive y Sheets, envío de un correo a tu propia casilla, tareas programadas y publicación del propio script. Todos se usan solo para las funciones descriptas en esta política, y los datos obtenidos no se transfieren a terceros salvo a Google Gemini si vos activás la IA (sección 5). Nunca se usan para publicidad ni para entrenar modelos de inteligencia artificial de Mis finanzas.</p>
+
+<h2 id="ia">5. Inteligencia artificial (opcional)</h2>
+<p>Si activás la inteligencia artificial, la App envía a <b>Google Gemini</b> el contenido necesario para cada tarea: una foto o PDF a leer, un mensaje al asistente, o los totales necesarios para responder una pregunta. Lo envía usando <b>tu propia clave</b>. Con la conexión directa, la clave queda guardada en tu base de datos de Google Drive (hoja «Privado») y en tu navegador; con el backend personal, en tu backend. Nunca queda en servidores de Mis finanzas.</p>
+<ul>
+<li>Con una <b>clave gratuita</b>, según las condiciones de Google, el contenido enviado puede ser usado por Google para proveer, mejorar y desarrollar sus productos, y puede ser revisado por personas.</li>
+<li>Con una <b>clave asociada a una cuenta de facturación activa</b> (servicio pago de Google), Google no usa ese contenido para mejorar sus productos.</li>
+</ul>
+<p>Sin la IA, la App funciona igual con los lectores propios: los resúmenes Visa, American Express (Santander) y Mercado Pago se leen en tu navegador sin enviarse a ningún tercero. Podés quitar tu clave en cualquier momento desde Ajustes.</p>
+
+<h2>6. Terceros que intervienen</h2>
+<ul>
+<li><b>Google LLC</b>: Drive, Sheets, Apps Script, inicio de sesión y Gemini (si lo activás). Rige además la <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">política de privacidad de Google</a>.</li>
+<li><b>GitHub, Inc.</b>: aloja la interfaz web. Como cualquier sitio, puede registrar datos técnicos de acceso, como la dirección IP y el navegador.</li>
+</ul>
+<p>Estos proveedores operan servidores fuera de la Argentina, principalmente en los Estados Unidos. Al usar la App prestás tu consentimiento para esa transferencia internacional, en los términos del artículo 12 de la Ley 25.326.</p>
+
+<h2>7. Soporte técnico</h2>
+<p>Mis finanzas no accede a tu información. Si pedís ayuda y, para resolverla, hace falta ver algún dato, te lo vamos a pedir expresamente y solo vamos a ver lo que vos compartas, por el tiempo necesario.</p>
+
+<h2>8. Seguridad</h2>
+<p>Con la conexión directa, solo quien inicia sesión con tu cuenta de Google puede ver tus datos, y la App no accede a otros archivos de tu Drive. Con el backend personal, el acceso exige un token de Google válido emitido para la App y para el email del dueño, y cualquier otra cuenta es rechazada. Cada cambio queda registrado en la hoja «Log» de tu base, y se hace una copia de seguridad diaria en tu Drive. Sos responsable de proteger tu cuenta de Google: te recomendamos activar la verificación en dos pasos y no compartir tu link personal.</p>
+
+<h2>9. Tus derechos</h2>
+<p>Como titular de los datos podés ejercer en cualquier momento los derechos de acceso, rectificación, actualización y supresión (Ley 25.326). Como la información está en tu Google Drive, los ejercés directamente desde ahí, o escribiéndonos a <a href="mailto:mauromaejo@gmail.com">mauromaejo@gmail.com</a>.</p>
+<p><b>Para dejar de usar la App y borrar todo:</b></p>
+<ol>
+<li>Eliminá la carpeta «Mis finanzas» de tu Drive.</li>
+<li>Quitá el acceso del script en <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener">myaccount.google.com/permissions</a>.</li>
+<li>En cada dispositivo, usá «Desconectar este dispositivo» (Ajustes) o borrá los datos del sitio en el navegador.</li>
+</ol>
+<p class="legal-note">El titular de los datos personales tiene la facultad de ejercer el derecho de acceso a los mismos en forma gratuita a intervalos no inferiores a seis meses, salvo que se acredite un interés legítimo al efecto conforme lo establecido en el artículo 14, inciso 3 de la Ley N° 25.326. La AGENCIA DE ACCESO A LA INFORMACIÓN PÚBLICA, en su carácter de Órgano de Control de la Ley N° 25.326, tiene la atribución de atender las denuncias y reclamos que interpongan quienes resulten afectados en sus derechos por incumplimiento de las normas vigentes en materia de protección de datos personales.</p>
+
+<h2>10. Menores de edad</h2>
+<p>La App está dirigida a personas mayores de 18 años. No debe ser usada por menores.</p>
+
+<h2>11. Cambios</h2>
+<p>Si modificamos esta política, publicaremos la nueva versión en esta página con su fecha de vigencia. Si los cambios son relevantes, también lo avisaremos dentro de la App.</p>
+
+<p><a href="./">← Volver a la app</a> · <a href="terminos.html">Términos y condiciones</a> · <a href="arrepentimiento.html"><b>Botón de arrepentimiento</b></a></p>
+</main></body></html>

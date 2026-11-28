@@ -10,8 +10,8 @@ var UI = {
 var $app = document.getElementById('app');
 var TABS = [['inicio', '🏠', 'Inicio'], ['asistente', '💬', 'Asistente'], ['importar', '📥', 'Importar'], ['movimientos', '📋', 'Movimientos'], ['ingresos', '💰', 'Ingresos'], ['reportes', '📊', 'Reportes'], ['ajustes', '⚙️', 'Ajustes']];
 
-function saveUI() { lsSet('nirai_ui', { tab: UI.tab, month: UI.month, period: UI.period, chat: UI.chat.slice(-60) }); }
-function loadUI() { var u = lsGet('nirai_ui', {}) || {}; if (u.tab) UI.tab = u.tab; if (u.month) UI.month = u.month; if (u.period) UI.period = u.period; UI.chat = u.chat || []; }
+function saveUI() { lsSet('mf_ui', { tab: UI.tab, month: UI.month, period: UI.period, chat: UI.chat.slice(-60) }); }
+function loadUI() { var u = lsGet('mf_ui', {}) || {}; if (u.tab) UI.tab = u.tab; if (u.month) UI.month = u.month; if (u.period) UI.period = u.period; UI.chat = u.chat || []; }
 function toast(msg, err) { var t = document.getElementById('toast'); t.textContent = msg; t.className = 'show' + (err ? ' err' : ''); clearTimeout(toast._t); toast._t = setTimeout(function () { t.className = ''; }, err ? 6500 : 3500); }
 function opt(list, val, labels) { return list.map(function (o, i) { return '<option value="' + esc(o) + '"' + (o === val ? ' selected' : '') + '>' + esc(labels ? labels[i] : (o || '—')) + '</option>'; }).join(''); }
 function catOptions(val, tipo) {
@@ -101,8 +101,8 @@ function checkinCard() {
   var last = DB.cfg.ultimoContacto;
   if (!last) { setCfg('ultimoContacto', nowIso()); return ''; }   // empieza a contar desde la activación
   if ((Date.now() - new Date(last).getTime()) / 86400000 < CHECKIN_DIAS) return '';
-  var C = window.NIRAI_CONFIG || {}, t = getTok() || {};
-  var wa = 'https://wa.me/' + (C.SUPPORT_WHATSAPP || '5491172373270') + '?text=' + encodeURIComponent('Hola Nirai Tech IA, soy ' + (t.email && t.email !== 'test' ? t.email : 'cliente') + ' y uso Mis finanzas. ');
+  var C = window.APP_CONFIG || {}, t = getTok() || {};
+  var wa = 'https://wa.me/' + (C.SUPPORT_WHATSAPP || '5491168572180') + '?text=' + encodeURIComponent('Hola, soy ' + (t.email && t.email !== 'test' ? t.email : 'cliente') + ' y uso Mis finanzas. ');
   return '<div class="card checkin" style="border-left:4px solid #25d366"><h2>👋 ¿Cómo te está yendo con la app?</h2><p>Si necesitás algo, tenés una duda o se te ocurre una mejora, escribinos. Nos sirve mucho saber cómo la usás.</p><div class="row mt"><a class="btn" style="background:#25d366;border-color:#25d366;color:#fff" href="' + wa + '" target="_blank" rel="noopener" data-act="checkinWa">💬 Escribir por WhatsApp</a><button class="btn ghost" data-act="checkin">Todo bien, gracias</button></div></div>';
 }
 function banners() {
@@ -493,10 +493,10 @@ function viewAjustes() {
       '<p><b>Opción 1 — Conectar con Google:</b> la app crea su carpeta en tu Drive (no ve el resto de tus archivos).</p><button class="btn pri" data-act="personalDirect">🔗 Conectar con Google</button>' +
       '<p class="mt"><b>Opción 2 — Ya tengo mi link personal</b> (instalación con Apps Script):</p><form data-form="personalLink" class="row"><div class="field" style="flex:3;min-width:240px"><input type="url" name="link" placeholder="…?conectar=AKfy…  o  https://script.google.com/macros/s/…/exec"></div><div class="field"><button class="btn">Conectar</button></div></form>' + avanzado + '</div>';
   } else if (!isConfigured()) {
-    var wa = 'https://wa.me/' + ((window.NIRAI_CONFIG || {}).SUPPORT_WHATSAPP || '5491172373270') + '?text=' + encodeURIComponent('Hola Nirai Tech IA, estoy probando Mis finanzas y quiero contratarlo.');
+    var wa = 'https://wa.me/' + ((window.APP_CONFIG || {}).SUPPORT_WHATSAPP || '5491168572180') + '?text=' + encodeURIComponent('Hola, estoy probando Mis finanzas y quiero contratarlo.');
     h += '<div class="card" style="border:2px solid var(--acc)"><h2>🎁 Estás usando la prueba gratis</h2><p>Todo lo que cargues queda guardado <b>solo en este navegador</b>. Con la versión completa:</p><ul class="tips"><li>☁️ Tus datos se guardan en <b>tu propio Google Drive</b>, con copia de seguridad diaria.</li><li>📱 Usás la misma información en el <b>celular y la PC</b>.</li><li>🤖 La <b>IA</b> lee fotos, capturas y PDF de cualquier banco.</li><li>🧑‍💻 <b>Instalación asistida</b> (o la hacemos nosotros por acceso remoto) y <b>45 días de soporte por WhatsApp</b>.</li></ul><p class="small mut">Lo que cargaste en la prueba se pasa solo cuando contratás.</p><div class="row mt"><a class="btn pri" href="planes.html">Ver planes y precios</a><a class="btn" style="background:#25d366;border-color:#25d366;color:#fff" href="' + wa + '" target="_blank" rel="noopener">💬 Quiero contratarlo</a></div>' +
       '</div>';
-  } else h += '<div class="card"><h2>☁️ Google Drive</h2>' + (isDirect() ? (isPersonal() ? '' : '<p class="small mut">✅ Versión completa activada para <b>' + esc(licenseEmail()) + '</b></p>') + (tokenValid() ? '' : '<p>Tocá <b>Conectar con Google</b>, elegí tu cuenta y aceptá el permiso. La app crea la carpeta <i>' + (isPersonal() ? esc(NIRAI_CONFIG.BRAND || 'Mis finanzas') : 'Mis finanzas') + '</i> en tu Drive y solo puede ver los archivos que ella misma crea.</p>') : avanzado);
+  } else h += '<div class="card"><h2>☁️ Google Drive</h2>' + (isDirect() ? (isPersonal() ? '' : '<p class="small mut">✅ Versión completa activada para <b>' + esc(licenseEmail()) + '</b></p>') + (tokenValid() ? '' : '<p>Tocá <b>Conectar con Google</b>, elegí tu cuenta y aceptá el permiso. La app crea la carpeta <i>' + (isPersonal() ? esc(APP_CONFIG.BRAND || 'Mis finanzas') : 'Mis finanzas') + '</i> en tu Drive y solo puede ver los archivos que ella misma crea.</p>') : avanzado);
   if (isConfigured()) {
     h += '<div class="row mt">' + (tokenValid() ? '<span class="pill ok">✓ Sesión iniciada' + (t && t.email && t.email !== 'test' ? ': ' + esc(t.email) : '') + '</span><button class="btn ghost small" data-act="logout">Cerrar sesión</button>' : '<div id="gbtn"></div>') + statusPill() + '</div>';
     if (SYNC.error) h += '<p class="small neg">' + esc(SYNC.error) + '</p>';
@@ -648,6 +648,6 @@ document.addEventListener('focusout', function () { setTimeout(function () { if 
 /* ============================ Arranque ============================ */
 var _conectado = applyConnectParam(); loadLocal(); loadUI(); autoRecurrentes(); if (!isConfigured()) unaVez(); render(); startSync();
 if (_conectado === 'activado') licenseReady().then(function (l) { if (l) toast('✅ Versión completa activada para ' + l.email + '. Tocá «Conectar con Google» y elegí esa cuenta.'); });
-else if (_conectado === 'sincodigo') toast('Para activar la versión completa necesitás tu código de activación. Pedilo por WhatsApp al 11 7237-3270.', true);
+else if (_conectado === 'sincodigo') toast('Para activar la versión completa necesitás tu código de activación. Pedilo por WhatsApp al 11 6857-2180.', true);
 else if (_conectado === 'nuevo') toast('🔗 Este dispositivo quedó vinculado a tu Google Drive. Iniciá sesión con tu cuenta para sincronizar.'); else if (_conectado === 'invalido') toast('El link de conexión no es válido', true);
 window.APP = { DB: DB, UI: UI, SYNC: SYNC, summarize: summarize, sendChat: sendChat, handleFiles: handleFiles, render: render, api: api, pull: pull, connectNow: connectNow, putMov: putMov };
